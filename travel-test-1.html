@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나에게 맞는 국내 여행지 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#DCE8EE; --ink:#1F2A44; --sub:#5A6680; --paper:#FFFFFF; --line:#C7D3DB;
+  --red:#C8342B; --pine:#2E6B4F; --sel:#EAF2EE; --gold:#D99A1E;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141B2B; --ink:#E7ECF3; --sub:#9AA6BC; --paper:#1E2740; --line:#33405E;
+    --red:#E5574D; --pine:#5FB08A; --sel:#22382F; --gold:#F2B84B;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141B2B; --ink:#E7ECF3; --sub:#9AA6BC; --paper:#1E2740; --line:#33405E;
+  --red:#E5574D; --pine:#5FB08A; --sel:#22382F; --gold:#F2B84B;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Gowun Dodum",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:28px 20px 112px}
+h1,h2,.display{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+.hidden{display:none!important}
+
+.intro h1{font-size:2.6rem;line-height:1.15;margin:40px 0 16px}
+.intro p{color:var(--sub);margin:0 0 32px;font-size:1.05rem}
+.route{display:flex;align-items:center;gap:10px;margin:24px 0 36px;color:var(--sub);font-size:.95rem}
+.route .dash{flex:1;border-top:2px dashed var(--line)}
+.route b{color:var(--ink);font-weight:400}
+.btn{display:block;width:100%;padding:17px;border:none;border-radius:14px;background:var(--ink);color:var(--bg);font-size:1.1rem}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);margin-top:10px}
+.link{display:block;width:100%;background:none;border:none;color:var(--sub);padding:14px 0;text-decoration:underline;text-underline-offset:3px}
+
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:var(--pine);transition:width .3s}
+.count{font-size:.9rem;color:var(--sub)}
+.q h2{font-size:1.6rem;line-height:1.3;margin:28px 0 24px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);
+  border-radius:14px;padding:15px 18px;margin-bottom:10px;font-size:1.02rem;transition:border-color .15s,background .15s}
+.opt:active,.opt.on{border-color:var(--pine);background:var(--sel)}
+.back{background:none;border:none;color:var(--sub);padding:10px 0;margin-top:6px;font-size:.95rem}
+
+.typeline{color:var(--sub);margin:6px 0 2px;font-size:.95rem}
+.typename{font-family:"Black Han Sans",sans-serif;font-size:1.7rem;line-height:1.25;margin:0 0 18px}
+
+.ticket{background:var(--paper);border-radius:18px;position:relative;overflow:hidden;animation:print .6s ease-out}
+@keyframes print{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.ticket{animation:none}.bar i{transition:none}}
+.t-top{padding:20px 22px 16px}
+.t-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.t-row small{display:block;color:var(--sub);font-size:.8rem}
+.t-from{font-size:1.05rem;white-space:nowrap}
+.t-to{font-family:"Black Han Sans",sans-serif;font-size:2.4rem;line-height:1.05;color:var(--red);word-break:keep-all}
+.t-arrow{flex:1;border-top:2px dashed var(--line);margin-bottom:12px;min-width:20px}
+.perf{position:relative;border-top:2px dashed var(--line);margin:0 14px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.perf::before{left:-26px}.perf::after{right:-26px}
+.t-body{padding:18px 22px 22px}
+.match{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:999px;padding:2px 12px;font-size:.9rem;margin-bottom:10px}
+.why{margin:0 0 14px}
+.sec{margin-top:16px}
+.sec h3{font-size:.85rem;color:var(--sub);font-weight:400;margin:0 0 6px}
+.acts{margin:0;padding-left:1.1em}
+.acts li{margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.9rem}
+
+.mini{background:var(--paper);border-radius:14px;margin-top:12px;border:2px solid transparent}
+.mini summary{list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
+.mini summary::-webkit-details-marker{display:none}
+.rank{font-family:"Black Han Sans",sans-serif;color:var(--sub);font-size:1rem;white-space:nowrap}
+.mini .nm{font-family:"Black Han Sans",sans-serif;font-size:1.35rem;flex:1}
+.mini .pc{color:var(--red);font-size:.95rem}
+.mini .more{padding:0 18px 18px}
+.mini[open]{border-color:var(--line)}
+.sub-h{font-size:.95rem;color:var(--sub);margin:26px 0 0}
+
+.all h2{font-size:1.8rem;margin:24px 0 8px}
+.all h3{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.2rem;margin:26px 0 8px}
+.all details{background:var(--paper);border-radius:12px;margin-bottom:8px}
+.all summary{padding:13px 16px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+.all summary span{color:var(--sub);font-size:.85rem;white-space:nowrap}
+.all .more{padding:0 16px 16px}
+
+
+/* 로그인·찜·여행 계획 */
+.field{display:block;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem}
+.field:focus{outline:none;border-color:var(--pine)}
+label.lb{display:block;font-size:.88rem;color:var(--sub);margin:14px 0 6px}
+.notice{font-size:.85rem;color:var(--sub);margin:8px 0 20px}
+.hello{font-size:1.1rem;margin:0 0 4px}
+.hello b{font-weight:400;color:var(--pine)}
+.acts-row{display:flex;gap:8px;margin-top:18px}
+.heart{flex:none;background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.heart.on{border-color:var(--red);color:var(--red)}
+.btn.sm{padding:12px;font-size:.95rem;border-radius:12px}
+.page h2{font-size:1.8rem;margin:16px 0 6px}
+.page .lead{color:var(--sub);margin:0 0 18px}
+.page h3.hd{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.15rem;margin:28px 0 10px}
+.card{background:var(--paper);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card .nm{font-family:"Black Han Sans",sans-serif;font-size:1.3rem}
+.card .meta{color:var(--sub);font-size:.88rem}
+.card .memo{margin:8px 0 0;white-space:pre-wrap;word-break:break-word}
+.card .btns{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.card .btns button{background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.card.done{opacity:.7}
+.dday{color:var(--red);font-size:.95rem;white-space:nowrap}
+.empty{color:var(--sub);text-align:center;padding:36px 10px;background:var(--paper);border-radius:14px}
+.overlay{position:fixed;inset:0;background:rgba(10,15,30,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:440px;border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));max-height:92%;overflow:auto}
+.sheet h2{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.4rem;margin:0 0 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar button{flex:1;max-width:147px;background:none;border:none;padding:9px 0 8px;font-size:.78rem;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabbar button.on{color:var(--ink)}
+.tabbar button.on svg{stroke:var(--pine)}
+.ck{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:12px 14px;margin-bottom:6px;cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--pine);flex:none;margin:0}
+.ck span{flex:1;word-break:break-word}
+.ck.ok span{text-decoration:line-through;color:var(--sub)}
+.ck .rm{background:none;border:none;color:var(--sub);font-size:1.3rem;line-height:1;padding:0 4px}
+.chips.sug{margin-top:10px}
+.chip.add{background:transparent;font:inherit;font-size:.88rem;color:var(--sub);cursor:pointer}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow .field{flex:1;padding:11px 14px;min-width:0}
+.addrow .btn{width:auto;padding:0 18px;flex:none}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:-2px 0 12px}
+.prog i{display:block;height:100%;background:var(--pine);transition:width .2s}
+.cnt{font-family:"Gowun Dodum",sans-serif;font-size:.9rem;color:var(--sub);margin-left:6px}
+.stars{display:flex;gap:2px;margin-bottom:10px}
+.stars button{background:none;border:none;font-size:2.1rem;color:var(--line);padding:0 3px;line-height:1}
+.stars button.on{color:var(--gold)}
+.stars-sm{color:var(--gold);letter-spacing:1px}
+.budget{display:flex;align-items:center;gap:10px}
+.budget .field{flex:1;min-width:0}
+.sumline{font-size:.88rem;color:var(--sub);margin-top:6px}
+.review{margin:8px 0 0}
+.info{display:grid;gap:6px;background:var(--bg);border-radius:12px;padding:12px 14px;margin:4px 0 2px;font-size:.92rem}
+.info div{display:flex;gap:10px}
+.info span{flex:none;width:5.2em;white-space:nowrap;color:var(--sub)}
+.info b{font-weight:400}
+.sched{display:grid;gap:8px}
+.day{background:var(--bg);border-radius:12px;padding:12px 14px}
+.day h4{margin:0 0 6px;font-size:.88rem;color:var(--pine);font-weight:400}
+.day ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.day li{display:flex;gap:10px;font-size:.93rem}
+.day li span{flex:none;width:2.6em;color:var(--sub)}
+.info-note{font-size:.78rem;color:var(--sub);margin:6px 0 0}
+.tk-meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#plan .ticket{animation:none}
+.toast{z-index:30;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.92rem;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section id="intro" class="intro">
+    <div class="route"><b>지금 여기</b><span class="dash"></span><b>?</b></div>
+    <h1>이번 여행,<br>어디로 떠날까?</h1>
+    <p>질문 12개에 답하면 전국 100곳 중 지금 내 마음에 꼭 맞는 여행지 3곳을 골라 드려요. 2분이면 충분해요.</p>
+    <div id="loginBox">
+      <label class="lb" for="nick">닉네임</label>
+      <input id="nick" class="field" maxlength="12" placeholder="예: 지민" autocomplete="off">
+      <p class="notice">결과와 여행 계획은 이 기기에만 저장돼요.</p>
+    </div>
+    <div id="helloBox" class="hidden">
+      <p class="hello"><b id="helloName"></b>님, 반가워요</p>
+      <p class="notice" style="margin-top:0">저장한 여행지와 계획은 아래 탭에서 볼 수 있어요.</p>
+    </div>
+    <label class="lb" for="origin" style="margin-top:0">출발 도시</label>
+    <select id="origin" class="field" style="margin-bottom:20px"></select>
+    <button class="btn" id="startBtn">테스트 시작하기</button>
+    <button class="link" id="introAll">100곳 먼저 둘러보기</button>
+    <button class="link hidden" id="switchBtn" style="padding-top:0">닉네임 바꾸기</button>
+  </section>
+
+  <section id="quiz" class="q hidden">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="count" id="count"></div>
+    <h2 id="qText"></h2>
+    <div id="opts"></div>
+    <button class="back" id="backBtn">이전 질문</button>
+  </section>
+
+  <section id="result" class="hidden">
+    <p class="typeline">나의 여행 유형은</p>
+    <p class="typename" id="rType"></p>
+    <div id="r1"></div>
+    <p class="info-note">거리는 출발 도시에서의 직선거리예요. 가는 방법은 수도권 출발 기준 대략적인 시간이니 출발 전 꼭 확인하세요.</p>
+    <p class="sub-h">이런 곳도 잘 맞아요</p>
+    <div id="r23"></div>
+    <div style="margin-top:26px">
+      <button class="btn" id="shareBtn">결과 공유하기</button>
+      <button class="btn ghost" id="retryBtn">다시 해보기</button>
+      <button class="link" id="resAll">100곳 전체 둘러보기</button>
+    </div>
+  </section>
+
+  <section id="all" class="all hidden">
+    <button class="back" id="allBack">돌아가기</button>
+    <h2>전국 여행지 100곳</h2>
+    <p class="info-note" style="margin-bottom:8px">거리는 선택한 출발 도시 기준 직선거리예요.</p>
+    <div id="allList"></div>
+  </section>
+
+  <section id="saved" class="page hidden">
+    <h2>찜</h2>
+    <p class="lead">마음에 든 여행지와 지난 테스트 결과예요.</p>
+    <h3 class="hd">찜한 여행지</h3>
+    <div id="favList"></div>
+    <h3 class="hd">지난 테스트 결과</h3>
+    <div id="histList"></div>
+  </section>
+
+  <section id="trips" class="page hidden">
+    <h2>내 여행</h2>
+    <p class="lead">가고 싶은 곳에 날짜를 정해 두세요.</p>
+    <button class="btn" id="newPlan">+ 새 여행 계획</button>
+    <h3 class="hd">다가오는 여행</h3>
+    <div id="planList"></div>
+    <h3 class="hd">다녀온 여행</h3>
+    <div id="doneList"></div>
+  </section>
+
+  <section id="plan" class="page hidden"><div id="planBody"></div></section>
+
+</main>
+<nav class="tabbar" id="tabbar" aria-label="메뉴">
+  <button data-tab="test" class="on"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z"/><path d="M14 5v14" stroke-dasharray="2 2"/></svg>테스트</button>
+  <button data-tab="saved"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>찜</button>
+  <button data-tab="trips"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>내 여행</button>
+</nav>
+<div id="sheetRoot"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TAGS=["바다","산","도시","역사","미식","휴식","액티비티","야경"];
+const REGIONS={SU:"수도권",GW:"강원",CC:"충청",JL:"전라",GS:"경상",JJ:"제주와 섬"};
+
+// 이름|권역|섬여부|태그3|할거리(;)|먹거리(,)
+const RAW=`강릉|GW|0|바다,미식,휴식|안목해변 커피거리에서 바다 보며 커피;경포호 자전거 한 바퀴;정동진 일출;오죽헌과 선교장 산책|초당순두부,장칼국수,순두부젤라또
+속초|GW|0|산,바다,미식|설악산 울산바위 등반이나 권금성 케이블카;영금정 일출;중앙시장 먹거리 투어;아바이마을 갯배 타기|닭강정,오징어순대,물회
+양양|GW|0|액티비티,바다,야경|죽도·인구해변 서핑 강습;서피비치 선셋 바;낙산사 홍련암;하조대 해안 산책|섭국,막국수,송이버섯(가을)
+춘천|GW|0|액티비티,미식,휴식|김유정 레일바이크;소양강 스카이워크;남이섬 자전거;삼악산 호수 케이블카|닭갈비,막국수
+정선|GW|0|산,액티비티,미식|정선 5일장(2·7일);병방치 짚와이어와 스카이워크;아우라지;정선레일바이크;민둥산 억새(가을)|곤드레밥,콧등치기국수
+평창|GW|0|산,휴식,액티비티|대관령 양떼목장;월정사 전나무숲길;발왕산 케이블카;겨울 스키|황태구이,메밀전병,한우
+삼척|GW|0|바다,액티비티,산|해양레일바이크;환선굴·대금굴 동굴 탐험;장호항 투명카누;이사부사자공원|곰치국,물회
+동해|GW|0|바다,휴식,산|추암 촛대바위 일출;무릉계곡 쌍폭포 트레킹;묵호 논골담길 벽화마을;도째비골 스카이밸리|곰치국,오징어 물회
+고성|GW|0|바다,역사,휴식|통일전망대;화진포 해변과 김일성 별장;아야진 해변 스노클링;송지호 철새 관찰|섭국,명태회국수
+인제|GW|0|산,액티비티,휴식|원대리 자작나무숲 트레킹;내린천 래프팅;백담사;방태산 휴양림|황태국,막국수
+홍천|GW|0|휴식,액티비티,산|비발디파크 오션월드;수타사 산소길;은행나무숲(10월 한정);글램핑|화로구이,찰옥수수
+영월|GW|0|역사,산,휴식|청령포와 장릉에서 단종 이야기;한반도지형 전망대;별마로천문대 별 보기;동강 래프팅|다슬기국,곤드레밥
+태백|GW|0|산,휴식,역사|태백산 천제단 겨울 눈꽃 산행;매봉산 바람의 언덕 배추밭;검룡소;철암탄광역사촌|한우 연탄구이,물닭갈비
+원주|GW|0|액티비티,산,도시|소금산 출렁다리와 울렁다리;뮤지엄 산;간현관광지 나오라쇼;치악산 구룡사|추어탕,뽕잎밥
+철원|GW|0|역사,산,휴식|한탄강 주상절리길 잔도 걷기;고석정;노동당사;직탕폭포;겨울 철새 탐조|오대쌀밥,막국수
+서울 종로|SU|0|역사,도시,미식|경복궁 한복 입고 입장;북촌 한옥마을 골목;익선동 카페;창덕궁 후원 예약 관람;광장시장|빈대떡,육회,마약김밥
+서울 성수·뚝섬|SU|0|도시,미식,야경|성수동 팝업스토어와 편집숍;서울숲 산책;뚝섬 한강공원 노을;카페 투어|베이커리,브런치
+인천 개항장|SU|0|역사,미식,도시|차이나타운과 동화마을;개항장 근대건축 거리;월미도 바다열차|짜장면,공갈빵,닭강정
+강화도|SU|0|역사,휴식,바다|전등사;고인돌 유적;조양방직 카페;동막해변 갯벌 체험;교동도 대룡시장|젓국갈비,밴댕이회
+가평|SU|0|액티비티,휴식,산|자라섬;쁘띠프랑스;아침고요수목원 불빛축제(겨울);북한강 수상레저;레일바이크|잣두부,닭갈비
+수원|SU|0|역사,미식,도시|수원화성 성곽길 한 바퀴;화성행궁;행궁동 카페거리;플라잉수원 열기구|왕갈비,통닭거리
+파주|SU|0|도시,역사,휴식|헤이리 예술마을;파주출판도시 책방;임진각 평화누리공원;마장호수 출렁다리|장단콩 두부,메기매운탕
+양평|SU|0|휴식,산,미식|두물머리 일출 산책;세미원 연꽃(여름);용문사 은행나무;양평 레일바이크|해장국,옥천냉면
+포천|SU|0|산,액티비티,휴식|산정호수 둘레길;국립수목원;아트밸리 채석장 호수;허브아일랜드;한탄강 주상절리|이동갈비,막걸리
+안산 대부도|SU|0|바다,미식,야경|시화나래 휴게소 전망대;탄도항 누에섬 물때 맞춰 걷기;구봉도 낙조;갯벌 체험|바지락칼국수,조개구이
+공주|CC|0|역사,휴식,미식|공산성 성곽 걷기;무령왕릉과 왕릉원;제민천 감성마을 골목;마곡사 템플스테이|알밤 디저트,국밥
+부여|CC|0|역사,휴식,야경|궁남지 연꽃(7월)과 야경;부소산성 낙화암;백제문화단지;백마강 황포돛배|연잎밥,우렁쌈밥
+단양|CC|0|액티비티,산,야경|패러글라이딩;만천하 스카이워크;도담삼봉;고수동굴;단양강 잔도 야경|마늘떡갈비,쏘가리매운탕
+태안|CC|0|바다,휴식,야경|꽃지해변 할미할아비바위 낙조;신두리 해안사구;천리포수목원;해변 캠핑|게국지,박속낙지탕
+보령|CC|0|바다,액티비티,미식|대천해수욕장 짚트랙;머드축제(7월);보령해저터널 드라이브;무창포 바닷길|키조개,주꾸미(봄)
+대전|CC|0|도시,미식,휴식|성심당 빵 투어;대청호 오백리길;한밭수목원;소제동 카페거리;장태산 휴양림 메타세쿼이아|튀김소보로,칼국수,두부두루치기
+제천|CC|0|휴식,산,액티비티|의림지;청풍호반 케이블카;비봉산 모노레일;옥순봉 출렁다리;약초 체험|약채락 한방음식,빨간오뎅
+청주|CC|0|역사,도시,휴식|청남대 대통령 별장;수암골 벽화마을;상당산성;국립현대미술관 청주|삼겹살 거리,올갱이국
+충주|CC|0|액티비티,휴식,산|충주호 유람선;활옥동굴 보트;탄금대;수안보 온천|사과 디저트,올갱이국
+서산|CC|0|역사,미식,휴식|해미읍성;용현리 마애여래삼존상;간월암 물때 산책;개심사 왕벚꽃(4월)|어리굴젓,우럭젓국
+아산|CC|0|휴식,역사,미식|온양온천;외암민속마을 돌담길;현충사;곡교천 은행나무길(가을)|온천 계란,순대국
+괴산|CC|0|산,휴식,액티비티|산막이옛길 걷기;화양구곡 계곡;괴산호 유람선;캠핑|올갱이국,대학찰옥수수
+논산|CC|0|역사,휴식,액티비티|탑정호 출렁다리 야경;선샤인랜드 드라마 세트장;관촉사 은진미륵;명재고택|딸기(겨울~봄),우렁쌈밥
+전주|JL|0|미식,역사,야경|한옥마을 한복 산책;경기전과 전동성당;남부시장 야시장(금·토);자만벽화마을|비빔밥,콩나물국밥,가맥
+군산|JL|0|역사,미식,휴식|근대역사거리와 신흥동 일본식 가옥;경암동 철길마을;초원사진관;선유도 자전거|이성당 빵,짬뽕,박대
+익산|JL|0|역사,휴식,미식|미륵사지 석탑;왕궁리 유적 노을;교도소 세트장;보석박물관|황등비빔밥
+여수|JL|0|야경,바다,미식|낭만포차 거리 밤바다;해상케이블카;오동도 동백길;향일암 일출;이순신광장|게장백반,갓김치,서대회
+순천|JL|0|휴식,산,역사|순천만 습지 갈대밭과 용산전망대 낙조;순천만국가정원;낙안읍성 초가마을;선암사|꼬막정식,짱뚱어탕
+담양|JL|0|휴식,산,미식|죽녹원 대나무숲;메타세쿼이아길 산책;관방제림;소쇄원 정원|떡갈비,대통밥,국수거리
+목포|JL|0|미식,야경,역사|해상케이블카;유달산;근대역사관과 원도심 골목;춤추는 바다분수|세발낙지,민어회,홍어삼합
+광주|JL|0|도시,미식,역사|국립아시아문화전당;양림동 펭귄마을;5·18민주묘지;무등산 서석대|상추튀김,육전,오리탕
+남원|JL|0|역사,휴식,산|광한루원 춘향 이야기;지리산 뱀사골 계곡;시립김병종미술관;요천 산책|추어탕
+보성|JL|0|휴식,산,미식|대한다원 녹차밭 계단길;율포 해수녹차탕;겨울 빛축제;득량역 추억거리|녹차 삼겹살,꼬막(벌교)
+고창|JL|0|역사,휴식,미식|고인돌 유적;선운사 꽃무릇(9월);청보리밭(4~5월);고창읍성|풍천장어,복분자
+부안|JL|0|바다,산,휴식|채석강 퇴적층;내소사 전나무길;변산해수욕장;새만금 방조제 드라이브|백합죽,젓갈
+해남|JL|0|산,역사,바다|땅끝마을 전망대;두륜산 대흥사;달마산 미황사 도솔암 일몰|닭코스요리,고구마
+강진|JL|0|역사,휴식,미식|다산초당 오솔길;백련사 동백숲;강진만 생태공원;청자박물관 도자기 체험|한정식,짱뚱어탕
+구례|JL|0|산,휴식,역사|화엄사;지리산 노고단 운해;산수유마을(3월);사성암 전망|다슬기수제비,산채비빔밥
+무주|JL|0|산,액티비티,휴식|덕유산 곤돌라와 향적봉;무주구천동 계곡;반딧불축제(8~9월);겨울 스키|어죽,산채정식
+진안|JL|0|산,역사,휴식|마이산 탑사 돌탑;은수사;용담호 드라이브;운일암반일암 계곡|애저찜,인삼
+곡성|JL|0|액티비티,휴식,산|섬진강 기차마을 레일바이크와 증기기관차;장미공원(5월);섬진강 자전거길|참게탕,은어
+영광|JL|0|바다,역사,미식|백수 해안도로 노을 드라이브;불갑사 꽃무릇;법성포 굴비거리|굴비정식,모싯잎송편
+장성|JL|0|산,휴식,역사|백양사 단풍과 쌍계루;축령산 편백숲 산림욕;장성호 출렁다리|산채비빔밥,메기찜
+임실|JL|0|미식,액티비티,휴식|임실치즈테마파크 치즈 만들기;옥정호 붕어섬 출렁다리;사선대|치즈 피자,다슬기탕
+고흥|JL|0|바다,휴식,액티비티|나로우주센터 우주과학관;쑥섬 정원 산책;팔영대교 드라이브;남열해돋이 해변 서핑|유자,장어탕,삼치회
+경주|GS|0|역사,야경,휴식|동궁과 월지 야경;대릉원과 황리단길;첨성대 자전거;불국사와 석굴암;보문호 산책|경주빵,쌈밥,한우물회
+부산 해운대|GS|0|도시,바다,야경|블루라인파크 해변열차와 스카이캡슐;더베이101 야경;동백섬 산책;요트 투어|돼지국밥,대구탕
+부산 원도심|GS|0|미식,역사,도시|자갈치시장;국제시장과 깡통야시장;감천문화마을;영도 흰여울문화마을;태종대|밀면,씨앗호떡,어묵
+부산 기장|GS|0|바다,미식,휴식|해동용궁사;오랑대 일출;일광해변 카페;아난티 코브 산책|대게,멸치회,곰장어
+통영|GS|0|바다,미식,액티비티|한려수도 케이블카;동피랑 벽화마을;루지;강구안 산책;디피랑 야간 미디어아트|충무김밥,꿀빵,굴
+남해|GS|0|휴식,바다,산|다랭이마을 계단 논;독일마을;상주은모래비치;보리암 일출;바래길 걷기|멸치쌈밥,유자 디저트
+거제|GS|0|바다,액티비티,산|바람의 언덕;외도 보타니아 배 투어;학동 몽돌해변;매미성;거제 파노라마 케이블카|멍게비빔밥,굴구이
+안동|GS|0|역사,미식,휴식|하회마을 하회탈춤 공연;병산서원;월영교 야경;도산서원;봉정사|안동찜닭,간고등어,헛제삿밥
+대구|GS|0|도시,미식,야경|김광석 다시그리기길;서문시장 야시장;앞산 전망대 야경;근대골목 투어;이월드|막창,납작만두,뭉티기
+포항|GS|0|바다,미식,야경|호미곶 상생의 손 일출;스페이스워크;영일대 해변 야경;구룡포 일본인가옥거리|과메기(겨울),물회
+울산|GS|0|산,바다,도시|대왕암공원 출렁다리;간절곶 일출;태화강 국가정원 십리대숲;영남알프스 억새|언양불고기,고래고기
+진주|GS|0|역사,야경,미식|진주성과 촉석루;남강 유등축제(10월);진양호;원도심 산책|진주냉면,육회비빔밥
+하동|GS|0|휴식,산,미식|쌍계사 십리벚꽃길(4월);화개장터;최참판댁;녹차밭 다원;섬진강 재첩 체험|재첩국,녹차
+산청|GS|0|산,휴식,역사|지리산 천왕봉 등반;동의보감촌 한방 체험;남사예담촌 돌담길|약초 한정식,흑돼지
+함양|GS|0|휴식,역사,산|상림 숲 산책;개평한옥마을;지리산 칠선계곡;오도재 드라이브|흑돼지,산삼 요리
+합천|GS|0|역사,산,휴식|해인사 팔만대장경;소리길 계곡 트레킹;합천영상테마파크;황매산 철쭉(5월)|돼지국밥,한우
+거창|GS|0|산,액티비티,휴식|Y자 출렁다리와 우두산;수승대 계곡;창포원;항노화 힐링랜드|사과,어탕국수
+영덕|GS|0|바다,미식,휴식|강구항 대게거리;블루로드 해안 트레킹;해맞이공원;삼사해상공원|대게,물가자미
+울진|GS|0|바다,휴식,산|덕구온천;불영계곡;금강소나무숲길;후포 등기산 스카이워크|대게,곰치국
+문경|GS|0|액티비티,역사,산|문경새재 옛길 맨발 걷기;철로자전거;단산 모노레일;짚라인;사극 세트장|오미자,약돌돼지
+영주|GS|0|역사,휴식,산|부석사 무량수전 노을;소수서원과 선비촌;무섬마을 외나무다리|한우,묵밥
+청송|GS|0|산,휴식,액티비티|주산지 왕버들 물안개;주왕산 계곡 트레킹;얼음골 빙벽(겨울);송소고택|사과,닭불고기
+봉화|GS|0|휴식,산,액티비티|분천역 산타마을;백두대간 협곡열차;국립백두대간수목원 호랑이숲;청량사|송이(가을),은어
+창원 진해|GS|0|야경,도시,바다|진해 군항제 벚꽃(4월);여좌천 로망스다리;경화역;해양공원 솔라타워|아귀찜,복국
+밀양|GS|0|역사,휴식,산|영남루;위양지 이팝나무(5월);얼음골 케이블카;표충사|돼지국밥,사과
+제주시 원도심|JJ|0|미식,도시,역사|동문시장 야시장;탑동 해변 산책;관덕정과 목관아;용두암;이호테우 말등대 노을|고기국수,흑돼지,오메기떡
+제주 동부 (성산·구좌)|JJ|0|바다,산,액티비티|성산일출봉 일출;섭지코지;월정리·세화 해변 카페;다랑쉬오름;비자림|해녀 해물라면,전복김밥
+제주 서부 (애월·한림)|JJ|0|바다,휴식,야경|애월 해안도로 카페;협재·금능 해변;새별오름 노을;한림공원;신창 풍차해안|보말칼국수,딱새우
+서귀포|JJ|0|산,바다,휴식|한라산 영실·성판악 코스;천지연 폭포 야간 개장;쇠소깍 투명카약;올레 7코스;이중섭거리|갈치조림,옥돔구이
+우도|JJ|1|바다,액티비티,휴식|전기자전거로 섬 일주;서빈백사 산호해변;우도봉 전망;검멀레 동굴 보트|땅콩 아이스크림,한치(여름)
+가파도·마라도|JJ|1|휴식,바다,미식|가파도 청보리밭(4~5월) 자전거;국토 최남단 마라도 표지석;섬 한 바퀴 산책|마라도 짜장면,해물
+울릉도|GS|1|산,바다,액티비티|독도 배 관광;성인봉 등반;해안 일주도로 드라이브;관음도 연도교;행남 해안산책로|오징어 내장탕,홍합밥,약소
+백령도|SU|1|바다,역사,휴식|두무진 기암 절벽 유람선;사곶 천연비행장 해변;콩돌해안;점박이물범 관찰|냉면,까나리
+덕적도|SU|1|휴식,바다,산|서포리 해변 소나무숲 캠핑;비조봉 등산;섬 자전거 일주|바지락칼국수,꽃게
+홍도|JL|1|바다,산,휴식|유람선으로 기암괴석 33경;깃대봉 등산;홍도 낙조|우럭,전복
+신안 증도|JL|1|휴식,바다,미식|태평염전 소금 체험;짱뚱어다리 갯벌;우전해변 슬로시티 산책;퍼플섬(반월·박지도)|천일염 요리,낙지
+완도 청산도|JL|1|휴식,산,바다|슬로길 걷기;유채꽃 축제(4월);서편제 촬영지 돌담길;범바위 전망|전복,해초 비빔밥
+완도 보길도|JL|1|역사,바다,휴식|윤선도 세연정 정원;예송리 갯돌해변;망끝전망대 노을|전복죽,삼치
+통영 소매물도|GS|1|바다,휴식,액티비티|물때 맞춰 등대섬 건너기;망태봉 전망대;해안 절벽 트레킹|해산물 라면,멍게
+통영 욕지도|GS|1|바다,액티비티,미식|모노레일로 천황봉 전망;출렁다리 해안길;섬 자전거;낚시 체험|고구마,고등어회`;
+
+const PLACES=RAW.trim().split("\n").map(l=>{
+  const [name,region,isl,tags,acts,food]=l.split("|");
+  return {name,region,island:isl==="1",tags:tags.split(","),acts:acts.split(";"),food:food.split(",")};
+});
+
+const INFO=`강릉|봄·가을|서울역에서 KTX 약 2시간
+속초|가을 (설악산 단풍)|서울에서 고속버스 약 2시간 30분
+양양|여름 (서핑)|서울에서 고속버스 약 2시간
+춘천|봄·가을|용산역에서 ITX-청춘 약 1시간 10분
+정선|가을 (민둥산 억새)|서울에서 차로 약 3시간
+평창|겨울 (스키·눈꽃)|서울역에서 KTX 약 1시간 40분
+삼척|여름|서울에서 차로 약 3시간 30분
+동해|여름|서울역에서 KTX 약 2시간 30분
+고성|여름|서울에서 차로 약 3시간
+인제|가을 (자작나무숲)|서울에서 차로 약 2시간
+홍천|가을 (은행나무숲)|서울에서 차로 약 1시간 30분
+영월|가을|서울에서 차로 약 2시간 30분
+태백|겨울 (태백산 눈꽃)|서울에서 차로 약 3시간 30분
+원주|가을|청량리역에서 KTX 약 50분
+철원|가을·겨울 (철새)|서울에서 차로 약 2시간
+서울 종로|봄·가을|지하철 3호선 경복궁역
+서울 성수·뚝섬|사계절|지하철 2호선 성수역
+인천 개항장|봄·가을|서울역에서 지하철 1호선 약 1시간
+강화도|가을|서울에서 차로 약 1시간 30분
+가평|여름|용산역에서 ITX-청춘 약 50분
+수원|봄·가을|서울역에서 지하철 1호선 약 1시간
+파주|봄·가을|서울에서 차로 약 1시간
+양평|여름|청량리역에서 경의중앙선 약 1시간
+포천|가을|서울에서 차로 약 1시간 30분
+안산 대부도|여름·가을|서울에서 차로 약 1시간 30분
+공주|가을|서울에서 고속버스 약 1시간 40분
+부여|여름 (7월 연꽃)|서울에서 고속버스 약 2시간
+단양|봄·가을|청량리역에서 KTX-이음 약 1시간 10분
+태안|여름|서울에서 차로 약 2시간 30분
+보령|여름 (7월 머드축제)|용산역에서 기차 약 2시간 30분
+대전|사계절|서울역에서 KTX 약 1시간
+제천|가을|청량리역에서 KTX-이음 약 1시간
+청주|봄·가을|서울에서 고속버스 약 1시간 40분
+충주|봄·가을|서울에서 고속버스 약 1시간 40분
+서산|봄 (4월 왕벚꽃)|서울에서 고속버스 약 1시간 50분
+아산|가을·겨울 (온천)|서울역에서 KTX 약 40분
+괴산|여름·가을|서울에서 차로 약 2시간
+논산|봄 (딸기)|용산역에서 KTX 약 1시간 30분
+전주|사계절|용산역에서 KTX 약 1시간 40분
+군산|봄·가을|서울에서 고속버스 약 2시간 30분
+익산|가을|용산역에서 KTX 약 1시간 20분
+여수|봄·여름|용산역에서 KTX 약 3시간
+순천|가을 (갈대밭)|용산역에서 KTX 약 2시간 40분
+담양|봄·여름|용산역에서 KTX 약 1시간 50분 + 차로 30분
+목포|봄·가을|용산역에서 KTX 약 2시간 30분
+광주|사계절|용산역에서 KTX 약 1시간 50분
+남원|봄|용산역에서 KTX 약 2시간
+보성|봄 (녹차밭)|서울에서 차로 약 4시간 30분
+고창|가을 (9월 꽃무릇)|서울에서 고속버스 약 3시간 30분
+부안|여름·가을|서울에서 고속버스 약 3시간
+해남|가을|서울에서 고속버스 약 4시간 30분
+강진|봄 (동백)|서울에서 고속버스 약 4시간 30분
+구례|봄 (3월 산수유)·가을|용산역에서 KTX 약 2시간 40분
+무주|여름·겨울|서울에서 고속버스 약 2시간 40분
+진안|가을|서울에서 차로 약 3시간
+곡성|봄 (5월 장미)|용산역에서 KTX 약 2시간 20분
+영광|가을|서울에서 고속버스 약 3시간 30분
+장성|가을 (백양사 단풍)|용산역에서 KTX 약 2시간
+임실|가을|서울에서 차로 약 3시간
+고흥|봄·여름|서울에서 고속버스 약 5시간
+경주|봄·가을|서울역에서 KTX 약 2시간
+부산 해운대|여름|서울역에서 KTX 약 2시간 40분
+부산 원도심|사계절|서울역에서 KTX 약 2시간 40분
+부산 기장|여름·겨울|서울역에서 KTX 약 2시간 40분 + 동해선 약 1시간
+통영|봄·가을|서울에서 고속버스 약 4시간
+남해|봄·가을|서울에서 고속버스 약 4시간 30분
+거제|봄·여름|서울에서 고속버스 약 4시간 30분
+안동|가을|청량리역에서 KTX-이음 약 2시간
+대구|사계절|서울역에서 KTX 약 1시간 40분
+포항|여름·겨울 (과메기)|서울역에서 KTX 약 2시간 20분
+울산|가을 (억새)|서울역에서 KTX 약 2시간 20분
+진주|가을 (10월 유등축제)|서울역에서 KTX 약 3시간 20분
+하동|봄 (4월 벚꽃)|서울에서 고속버스 약 4시간
+산청|가을|서울에서 차로 약 3시간 30분
+함양|가을|서울에서 고속버스 약 3시간 10분
+합천|봄 (5월 철쭉)·가을|서울에서 차로 약 3시간 30분
+거창|여름·가을|서울에서 고속버스 약 3시간 30분
+영덕|겨울 (대게)|서울에서 고속버스 약 4시간
+울진|겨울 (대게·온천)|서울에서 차로 약 4시간
+문경|가을|서울에서 고속버스 약 2시간
+영주|가을|청량리역에서 KTX-이음 약 1시간 40분
+청송|가을 (사과·단풍)|서울에서 차로 약 3시간 30분
+봉화|겨울 (산타마을)·가을|서울에서 차로 약 3시간 30분
+창원 진해|봄 (4월 군항제)|서울역에서 KTX 약 3시간 + 차로 30분
+밀양|봄 (5월 이팝나무)|서울역에서 KTX 약 2시간 10분
+제주시 원도심|사계절|김포공항에서 비행기 약 1시간 10분
+제주 동부 (성산·구좌)|봄·여름|제주공항에서 차로 약 1시간
+제주 서부 (애월·한림)|사계절|제주공항에서 차로 약 40분
+서귀포|가을·겨울|제주공항에서 차로 약 1시간
+우도|여름|성산항에서 배로 약 15분
+가파도·마라도|봄 (4~5월 청보리)|운진항에서 배로 약 15~30분
+울릉도|여름|포항·묵호에서 배로 약 3시간 이상
+백령도|여름|인천항에서 배로 약 4시간
+덕적도|여름|인천항에서 배로 약 1시간 10분
+홍도|여름|목포항에서 배로 약 2시간 30분
+신안 증도|봄·가을|서울에서 차로 약 4시간 30분 (다리로 연결)
+완도 청산도|봄 (4월 유채꽃)|완도항에서 배로 약 50분
+완도 보길도|여름|해남 땅끝에서 배로 약 30분 + 다리
+통영 소매물도|여름|통영항에서 배로 약 1시간 20분
+통영 욕지도|봄·가을|통영 삼덕항에서 배로 약 1시간`;
+const INFO_MAP={};INFO.split("\n").forEach(l=>{const [n,se,go]=l.split("|");INFO_MAP[n]={season:se,go}});
+PLACES.forEach(p=>Object.assign(p,INFO_MAP[p.name]||{}));
+
+// ===== 위치와 거리 =====
+const PTS=[[37.75,128.90],[38.21,128.59],[38.08,128.62],[37.88,127.73],[37.38,128.66],[37.37,128.39],[37.45,129.17],[37.52,129.11],[38.38,128.47],[38.07,128.17],[37.70,127.89],[37.18,128.46],[37.16,128.99],[37.34,127.92],[38.15,127.31],[37.57,126.98],[37.54,127.05],[37.47,126.62],[37.75,126.49],[37.83,127.51],[37.26,127.03],[37.76,126.78],[37.49,127.49],[37.89,127.20],[37.25,126.58],[36.46,127.12],[36.28,126.91],[36.98,128.37],[36.75,126.30],[36.33,126.61],[36.35,127.38],[37.13,128.19],[36.64,127.49],[36.99,127.93],[36.78,126.45],[36.79,127.00],[36.81,127.79],[36.19,127.10],[35.82,127.15],[35.97,126.74],[35.95,126.96],[34.76,127.66],[34.95,127.49],[35.32,126.99],[34.81,126.39],[35.16,126.85],[35.42,127.39],[34.77,127.08],[35.44,126.70],[35.73,126.73],[34.57,126.60],[34.64,126.77],[35.20,127.46],[36.01,127.66],[35.79,127.42],[35.28,127.29],[35.28,126.51],[35.30,126.78],[35.62,127.29],[34.61,127.28],[35.86,129.22],[35.16,129.16],[35.10,129.03],[35.24,129.22],[34.85,128.43],[34.84,127.89],[34.88,128.62],[36.57,128.73],[35.87,128.60],[36.02,129.34],[35.54,129.31],[35.18,128.11],[35.07,127.75],[35.42,127.87],[35.52,127.73],[35.57,128.17],[35.69,127.91],[36.42,129.37],[36.99,129.40],[36.59,128.19],[36.81,128.62],[36.44,129.06],[36.89,128.73],[35.15,128.69],[35.50,128.75],[33.50,126.53],[33.46,126.90],[33.43,126.31],[33.25,126.56],[33.50,126.95],[33.17,126.27],[37.48,130.90],[37.95,124.67],[37.23,126.13],[34.68,125.20],[35.00,126.15],[34.18,126.86],[34.15,126.55],[34.62,128.55],[34.63,128.27]];
+PLACES.forEach((p,i)=>{p.lat=PTS[i][0];p.lng=PTS[i][1]});
+const CITIES=[["서울",37.566,126.978],["인천",37.456,126.705],["수원",37.263,127.029],["춘천",37.881,127.730],["강릉",37.752,128.876],["대전",36.351,127.385],["청주",36.642,127.489],["천안",36.815,127.114],["전주",35.824,127.148],["광주",35.160,126.852],["대구",35.871,128.601],["부산",35.180,129.076],["울산",35.539,129.311],["창원",35.228,128.681],["제주",33.499,126.531]];
+const METRO=["서울","인천","수원"];
+let origin="서울";
+function city(){return CITIES.find(c=>c[0]===origin)||CITIES[0]}
+function km(p){const c=city(),R=6371,r=Math.PI/180,dLa=(p.lat-c[1])*r,dLo=(p.lng-c[2])*r;const a=Math.sin(dLa/2)**2+Math.cos(c[1]*r)*Math.cos(p.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(a))}
+function isIsl(p){return p.island||(p.region==="JJ"&&origin!=="제주")}
+function kmText(p){const d=km(p);const n=d<100?Math.max(5,Math.round(d/5)*5):Math.round(d/10)*10;
+  const fly=(origin==="제주")!==(p.region==="JJ");const boat=p.island&&!fly;
+  return `${origin}에서 약 ${n}km${fly?" · 비행기 이용":boat?" · 배 이용":""}`}
+
+const QS=[
+ {q:"여행 첫날 아침, 눈 뜨자마자 하고 싶은 건?",o:[["창문 열고 바다 냄새 맡기",{바다:2,휴식:1}],["소문난 아침 맛집으로 직행",{미식:2,도시:1}],["운동화 끈 묶고 바로 출발",{산:2,액티비티:1}],["이불 속에서 조금 더 뒹굴기",{휴식:3}]]},
+ {q:"여행 사진첩에 가장 많이 남는 사진은?",o:[["하늘과 바다, 탁 트인 풍경",{바다:2,산:1}],["음식이 절반 이상",{미식:3}],["불빛 반짝이는 밤 풍경",{야경:3}],["오래된 건물과 골목",{역사:2,도시:1}]]},
+ {q:"이번 여행, 누구와 함께?",o:[["혼자가 제일 편해",{휴식:2,역사:1}],["연인 또는 썸 타는 사람",{야경:2,바다:1}],["시끌벅적 친구들",{액티비티:2,도시:1}],["오랜만에 가족과",{역사:1,미식:1,휴식:1}]]},
+ {q:"여행 계획은 어떻게 세우는 편?",o:[["시간 단위로 꼼꼼하게",{역사:2,도시:1}],["맛집 리스트만 확실하게",{미식:3}],["숙소만 잡고 나머지는 즉흥",{휴식:2,바다:1}],["코스는 산이나 체험 위주로",{산:1,액티비티:2}]]},
+ {q:"오후 3시, 슬슬 지칠 때 당신은?",o:[["오션뷰 카페에서 커피 한 잔",{바다:2,휴식:1}],["시장 구경하며 간식 먹기",{미식:2,도시:1}],["그늘진 숲길을 천천히",{산:2,휴식:1}],["숙소에서 낮잠 한숨",{휴식:3}]]},
+ {q:"꼭 해보고 싶은 체험은?",o:[["서핑이나 패러글라이딩",{액티비티:3}],["한복 입고 고궁 걷기",{역사:3}],["시장에서 장 봐서 바비큐",{미식:2,휴식:1}],["케이블카 타고 야경 보기",{야경:2,산:1}]]},
+ {q:"하루의 마무리로 딱인 건?",o:[["포차에서 바다 보며 한 잔",{야경:2,바다:1}],["불 켜진 유적지 산책",{역사:2,야경:1}],["노을 보며 조용히 생각 정리",{휴식:2,바다:1}],["일찍 자고 내일 등산 준비",{산:3}]]},
+ {q:"여행에서 가장 피하고 싶은 건?",o:[["사람 많고 북적이는 곳",{휴식:2,산:1,도시:-2}],["할 게 없어 심심한 곳",{도시:2,액티비티:1,휴식:-2}],["맛없는 식사",{미식:3}],["하루 종일 실내에만 있기",{액티비티:2,산:1}]]},
+ {q:"끌리는 숙소는?",o:[["바다 앞 오션뷰 호텔",{바다:3}],["마루가 있는 한옥 스테이",{역사:2,휴식:1}],["숲속 캠핑이나 글램핑",{산:2,액티비티:1}],["번화가 한복판 감성 숙소",{도시:2,야경:1}]]},
+ {q:"여행 끝나고 남았으면 하는 건?",o:[["제대로 쉬었다는 개운함",{휴식:3}],["새로 알게 된 이야기",{역사:3}],["잊지 못할 맛",{미식:3}],["해냈다는 뿌듯함",{액티비티:2,산:1}]]},
+ {q:"이번 여행, 얼마나 멀리 가고 싶어요?",kind:"dist",o:[["가볍게 근처로 (100km 이내)","near"],["적당히 떠나는 느낌 (100~250km)","mid"],["아예 멀리 (250km 이상)","far"],["섬이나 비행기 여행도 좋아","isl"]]},
+ {q:"여행 기간은 어느 정도인가요?",kind:"days",o:[["당일치기",1],["1박 2일",2],["2박 이상",3]]}
+];
+
+const PRE={바다:"파도 소리 따라가는",산:"숲 내음 좋아하는",도시:"핫플 레이더 켜진",역사:"옛이야기에 끌리는",미식:"먹으러 떠나는",휴식:"아무것도 안 하고 싶은",액티비티:"가만히 못 있는",야경:"밤이 더 바쁜"};
+const NOUN={바다:"바다 산책자",산:"트레커",도시:"시티러버",역사:"골목 탐험가",미식:"미식가",휴식:"힐링러",액티비티:"모험가",야경:"낭만파"};
+
+
+const $=id=>document.getElementById(id);
+let idx=0, answers=[], lastView="intro";
+
+const VIEWS=["intro","quiz","result","all","saved","trips","plan"];
+let testView="intro";
+function show(id){
+  VIEWS.forEach(s=>$(s).classList.toggle("hidden",s!==id));
+  if(["intro","result","all"].includes(id)) testView=id;
+  $("tabbar").classList.toggle("hidden",id==="quiz");
+  const tab=id==="saved"?"saved":(id==="trips"||id==="plan")?"trips":"test";
+  document.querySelectorAll(".tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+  if(id==="saved") renderSaved();
+  if(id==="trips") renderTrips();
+  if(id==="plan") renderPlan();
+  window.scrollTo(0,0);
+}
+
+function renderQ(){
+  const q=QS[idx];
+  $("bar").style.width=(idx/QS.length*100)+"%";
+  $("count").textContent=`${idx+1} / ${QS.length}`;
+  $("qText").textContent=q.q;
+  $("opts").innerHTML="";
+  q.o.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.className="opt"+(answers[idx]===i?" on":"");
+    b.textContent=o[0];
+    b.onclick=()=>pick(i,b);
+    $("opts").appendChild(b);
+  });
+  $("backBtn").style.visibility=idx===0?"hidden":"visible";
+}
+function pick(i,el){
+  answers[idx]=i; el.classList.add("on");
+  setTimeout(()=>{ if(idx<QS.length-1){idx++;renderQ()} else finish() },220);
+}
+
+function compute(){
+  const u={}; TAGS.forEach(t=>u[t]=0);
+  let dist="mid", days=2;
+  const seed=answers.reduce((h,a)=>h*5+a+1,7);
+  answers.forEach((a,qi)=>{
+    const q=QS[qi], v=q.o[a][1];
+    if(q.kind==="dist") dist=v; else if(q.kind==="days") days=v;
+    else for(const k in v) u[k]+=v[k];
+  });
+  const scored=PLACES.map((p,i)=>{
+    let s=u[p.tags[0]]*3+u[p.tags[1]]*2+u[p.tags[2]]*1;
+    const d=km(p), isl=isIsl(p);
+    let m=1;
+    // 거리 취향: 범위 안이면 올리고, 벗어날수록 서서히 내림
+    if(dist==="near") m*= d<=100?1.25 : d<=180?1.0 : 0.75;
+    else if(dist==="mid") m*= d<100?0.95 : d<=250?1.25 : d<=330?1.0 : 0.8;
+    else if(dist==="far") m*= d<150?0.75 : d<250?0.95 : 1.25;
+    else m*= isl?1.35 : d>250?1.1 : 0.9;
+    if(dist!=="isl"&&isl) m*= dist==="near"?0.8:0.9;
+    // 여행 기간: 기간을 우선
+    if(days===1){ if(d>200) m*=0.7; if(isl) m*=0.6; }
+    else if(days===2){ if(p.island&&p.region!=="JJ") m*=0.9; }
+    else { if(isl) m*=1.1; if(d<60) m*=0.9; }
+    s = s>0 ? s*m : s/m;
+    s += ((seed*31 + i*7919) % 97)/1000; // 같은 점수일 때 답변에 따라 고르게
+    return {i,s};
+  }).sort((a,b)=>b.s-a.s);
+  let top=scored.slice(0,3);
+  const r=top.map(t=>PLACES[t.i].region);
+  if(r[0]===r[1]&&r[1]===r[2]){
+    const alt=scored.find(t=>PLACES[t.i].region!==r[0]);
+    if(alt) top[2]=alt;
+  }
+  const best=top[0].s||1;
+  const pct=top.map(t=>Math.max(70,Math.min(98,Math.round(70+28*(t.s/best)))));
+  const ranked=Object.entries(u).sort((a,b)=>b[1]-a[1]).map(e=>e[0]);
+  return {ids:top.map(t=>t.i),pct,k:[TAGS.indexOf(ranked[0]),TAGS.indexOf(ranked[1])],fav:ranked.slice(0,3),days};
+}
+
+function finish(){
+  $("bar").style.width="100%";
+  const r=compute();
+  renderResult(r.ids,r.pct,r.k,r.fav,r.days);
+  const u=me();
+  if(u){u.history.unshift({t:Date.now(),ids:r.ids,pct:r.pct,k:r.k,d:r.days,o:origin});u.history=u.history.slice(0,20);save()}
+  setHash(r.ids,r.pct,r.k,r.days);
+}
+
+function setHash(ids,pct,k,days){try{history.replaceState(null,"",`#r=${ids.join(",")}&p=${pct.join(",")}&k=${k.join(",")}&d=${days||2}&o=${CITIES.findIndex(c=>c[0]===origin)}`)}catch(e){}}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function why(p,fav){
+  const hit=p.tags.filter(t=>fav.includes(t));
+  const use=(hit.length?hit:p.tags).slice(0,2);
+  return `${use.join(", ")} 취향에 딱 맞는 곳이에요.`;
+}
+function detail(p){
+  const metro=METRO.includes(origin);
+  return `<div class="info"><div><span>추천 계절</span><b>${esc(p.season||"")}</b></div><div><span>거리</span><b>${kmText(p)}</b></div>${metro?`<div><span>가는 방법</span><b>${esc(p.go||"")}</b></div>`:""}</div>
+  <div class="sec"><h3>할거리</h3><ul class="acts">${p.acts.map(a=>`<li>${esc(a)}</li>`).join("")}</ul></div>
+  <div class="sec"><h3>꼭 먹어볼 것</h3><div class="chips">${p.food.map(f=>`<span class="chip">${esc(f)}</span>`).join("")}</div></div>`;
+}
+
+const NIGHT=/야경|야시장|밤|노을|낙조|불빛|포차|야간|선셋|일몰|별/;
+const DAWN=/일출|해돋이|운해|물안개/;
+function plan3(p){
+  const a=p.acts.slice();
+  const take=re=>{const i=a.findIndex(x=>re.test(x));return i>=0?a.splice(i,1)[0]:null};
+  return {dawn:take(DAWN),night:take(NIGHT),rest:a};
+}
+function li(t,x){return x?`<li><span>${t}</span>${esc(x)}</li>`:""}
+function schedule(p,days,secondId){
+  const {dawn,night,rest}=plan3(p), f=p.food;
+  let h="";
+  if(days===1){
+    const am=dawn||rest.shift(), pm=[rest.shift(),rest.shift()].filter(Boolean).join(" → ");
+    h=`<div class="day"><h4>하루 코스</h4><ol>${li("오전",am)}${li("점심",`${f[0]} 먹기`)}${li("오후",pm)}${li("저녁",night||rest.shift()||(f[1]?`${f[1]} 먹기`:""))}</ol></div>`;
+  } else {
+    const d1=`<div class="day"><h4>1일차</h4><ol>${li("오전",rest.shift())}${li("점심",`${f[0]} 먹기`)}${li("오후",rest.shift())}${li("저녁",night||(f[1]?`${f[1]} 먹기`:rest.shift()))}</ol></div>`;
+    const back=rest.splice(0).join(" → ");
+    const d2=`<div class="day"><h4>2일차</h4><ol>${li("오전",dawn||back||"여유롭게 아침 산책")}${li("점심",`${f[f.length>2?2:f.length-1]} 먹기`)}${dawn&&back?li("오후",back):""}</ol></div>`;
+    h=d1+d2;
+    if(days>=3){
+      const q=secondId!=null?PLACES[secondId]:null;
+      const near=q&&(()=>{const R=6371,r=Math.PI/180,dLa=(q.lat-p.lat)*r,dLo=(q.lng-p.lng)*r;const x=Math.sin(dLa/2)**2+Math.cos(p.lat*r)*Math.cos(q.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))})();
+      h+= q&&near<=120
+        ? `<div class="day"><h4>3일차</h4><ol>${li("하루",`근처 ${q.name} 들르기 (약 ${Math.round(near/10)*10||5}km): ${q.acts[0]}`)}</ol></div>`
+        : `<div class="day"><h4>3일차</h4><ol>${li("하루","못 가본 곳을 더 둘러보거나 숙소에서 푹 쉬기")}</ol></div>`;
+    }
+  }
+  return `<div class="sec"><h3>일정 미리보기 · ${days===1?"당일치기":days===2?"1박 2일":"2박 이상"}</h3><div class="sched">${h}</div><p class="info-note">추천 순서예요. 실제 동선은 지도 앱으로 확인하세요.</p></div>`;
+}
+function setOrigin(o){ if(CITIES.some(c=>c[0]===o)){ origin=o; db.origin=o; save(); const sel=$("origin"); if(sel) sel.value=o; } }
+
+function renderResult(ids,pct,k,fav,days){
+  days=days||2;
+  fav=fav||[TAGS[k[0]],TAGS[k[1]]];
+  $("rType").textContent=`${PRE[TAGS[k[0]]]} ${NOUN[TAGS[k[1]]]}`;
+  const p=PLACES[ids[0]];
+  $("r1").innerHTML=`<div class="ticket">
+    <div class="t-top"><div class="t-row">
+      <div><small>출발</small><span class="t-from">${origin}</span></div>
+      <span class="t-arrow"></span>
+      <div style="text-align:right"><small>도착 · ${REGIONS[p.region]}</small><span class="t-to">${esc(p.name)}</span></div>
+    </div></div>
+    <div class="perf"></div>
+    <div class="t-body">
+      <span class="match">궁합 ${pct[0]}%</span>
+      <p class="why">${why(p,fav)}</p>
+      ${detail(p)}
+      ${schedule(p,days,ids[1])}
+      ${actions(ids[0])}
+    </div></div>`;
+  $("r23").innerHTML=ids.slice(1).map((id,j)=>{
+    const q=PLACES[id];
+    return `<details class="mini"><summary><span class="rank">${j+2}위</span><span class="nm">${esc(q.name)}</span><span class="pc">${pct[j+1]}%</span></summary>
+      <div class="more"><p class="why" style="margin:0">${REGIONS[q.region]} · ${why(q,fav)}</p>${detail(q)}${schedule(q,days,ids[0])}${actions(id)}</div></details>`;
+  }).join("");
+  show("result"); lastView="result";
+  curResult={ids,pct,k,days};
+}
+let curResult=null;
+function actions(id){
+  const on=isFav(id);
+  return `<div class="acts-row"><button class="heart${on?" on":""}" data-fav="${id}" aria-pressed="${on}">${on?"♥ 찜함":"♡ 찜하기"}</button><button class="btn sm" data-plan="${id}">여행 계획에 추가</button></div>`;
+}
+
+function renderAll(){
+  if($("allList").dataset.done) return;
+  let h="";
+  for(const code in REGIONS){
+    const list=PLACES.filter(p=>p.region===code&&!(p.island&&code!=="JJ"));
+    const isl = code==="JJ" ? PLACES.filter(p=>p.island&&p.region!=="JJ") : [];
+    const items=list.concat(isl);
+    h+=`<h3>${REGIONS[code]} (${items.length}곳)</h3>`;
+    h+=items.map(p=>`<details><summary>${esc(p.name)}<span>${p.tags.join(" · ")}</span></summary><div class="more">${detail(PLACES[PLACES.indexOf(p)])}${actions(PLACES.indexOf(p))}</div></details>`).join("");
+  }
+  $("allList").innerHTML=h; $("allList").dataset.done="1";
+}
+function openAll(from){lastView=from;$("allList").dataset.done="";renderAll();show("all")}
+
+// ===== 기기 저장 (닉네임 로그인) =====
+const STORE="weekendTrip:v1";
+let db={cur:null,users:{}};
+try{const v=localStorage.getItem(STORE);if(v){const d=JSON.parse(v);if(d&&d.users)db=d}}catch(e){}
+function norm(x){x.todos=x.todos||[];x.packs=x.packs||[];if(x.budget===undefined)x.budget=null;x.rating=x.rating||0;x.review=x.review||"";return x}
+Object.values(db.users).forEach(u=>(u.plans||[]).forEach(norm));
+function save(){try{localStorage.setItem(STORE,JSON.stringify(db))}catch(e){toast("이 브라우저에서는 저장이 안 돼요")}}
+function me(){return db.cur&&db.users[db.cur]?db.users[db.cur]:null}
+function login(n){
+  n=(n||"").trim().slice(0,12); if(!n) return false;
+  if(!db.users[n]) db.users[n]={favs:[],history:[],plans:[]};
+  db.cur=n; save(); refreshHello(); return true;
+}
+function refreshHello(){
+  const u=me();
+  $("loginBox").classList.toggle("hidden",!!u);
+  $("helloBox").classList.toggle("hidden",!u);
+  $("switchBtn").classList.toggle("hidden",!u);
+  if(u) $("helloName").textContent=db.cur;
+}
+function need(fn){ if(me()) fn(); else openLogin(fn); }
+function openLogin(after){
+  const others=Object.keys(db.users);
+  openSheet(`<h2>닉네임을 정해 주세요</h2>
+    <p class="notice">찜과 여행 계획은 이 기기에만 저장돼요. 비밀번호는 없어요.</p>
+    <input id="sNick" class="field" maxlength="12" placeholder="예: 지민" autocomplete="off">
+    ${others.length?`<label class="lb">이 기기에 저장된 닉네임</label><div class="chips">${others.map(n=>`<button class="chip" data-pick="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:""}
+    <div class="acts-row"><button class="btn ghost" data-close style="margin:0">취소</button><button class="btn" id="sOk">확인</button></div>`);
+  const ok=()=>{ if(login($("sNick").value)){closeSheet();toast(`${db.cur}님, 반가워요`);after&&after()} else $("sNick").focus() };
+  $("sOk").onclick=ok;
+  $("sNick").onkeydown=e=>{if(e.key==="Enter")ok()};
+  document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{$("sNick").value=b.dataset.pick;ok()});
+  setTimeout(()=>$("sNick").focus(),50);
+}
+
+function openSheet(html){
+  $("sheetRoot").innerHTML=`<div class="overlay" id="ov"><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`;
+  $("ov").onclick=e=>{if(e.target.id==="ov"||e.target.hasAttribute("data-close"))closeSheet()};
+}
+function closeSheet(){$("sheetRoot").innerHTML=""}
+
+function isFav(id){const u=me();return !!u&&u.favs.includes(id)}
+function toggleFav(id){
+  need(()=>{
+    const u=me(),i=u.favs.indexOf(id);
+    if(i>=0)u.favs.splice(i,1); else u.favs.unshift(id);
+    save();
+    const on=isFav(id);
+    document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);b.textContent=on?"♥ 찜함":"♡ 찜하기"});
+    toast(on?"찜 목록에 담았어요":"찜을 해제했어요");
+    if(!$("saved").classList.contains("hidden")) renderSaved();
+  });
+}
+
+const WD="일월화수목금토";
+function fmt(d){if(!d)return"";const x=new Date(d+"T00:00:00");return `${x.getMonth()+1}월 ${x.getDate()}일 (${WD[x.getDay()]})`}
+function dday(d){if(!d)return"";const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(d+"T00:00:00")-t)/864e5);return n>0?`D-${n}`:n===0?"D-DAY":""}
+function today(){const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+
+function placeOptions(sel){
+  let h="";
+  for(const code in REGIONS){
+    const list=PLACES.map((p,i)=>[p,i]).filter(([p])=>p.region===code);
+    h+=`<optgroup label="${REGIONS[code]}">${list.map(([p,i])=>`<option value="${i}"${i===sel?" selected":""}>${esc(p.name)}</option>`).join("")}</optgroup>`;
+  }
+  return h;
+}
+function openPlan(placeId,planId){
+  need(()=>{
+    const u=me(), ed=planId?u.plans.find(x=>x.id===planId):null;
+    const pid=ed?ed.place:(placeId??(u.favs[0]??0));
+    openSheet(`<h2>${ed?"여행 계획 수정":"여행 계획 만들기"}</h2>
+      <label class="lb" for="pPlace">여행지</label>
+      <select id="pPlace" class="field">${placeOptions(pid)}</select>
+      <div class="two">
+        <div><label class="lb" for="pStart">출발일</label><input id="pStart" type="date" class="field" value="${ed?ed.start:""}" min="${ed?"":today()}"></div>
+        <div><label class="lb" for="pEnd">돌아오는 날</label><input id="pEnd" type="date" class="field" value="${ed?ed.end:""}"></div>
+      </div>
+      <label class="lb" for="pMemo">메모</label>
+      <textarea id="pMemo" class="field" rows="4" maxlength="500" placeholder="함께 갈 사람, 꼭 가볼 곳, 예산 등">${ed?esc(ed.memo):""}</textarea>
+      <div class="acts-row"><button class="btn ghost" data-close style="margin:0">취소</button><button class="btn" id="pSave">저장</button></div>
+      ${ed?`<button class="link" id="pDel" style="color:var(--red)">이 계획 삭제</button>`:""}`);
+    $("pStart").onchange=()=>{if(!$("pEnd").value||$("pEnd").value<$("pStart").value)$("pEnd").value=$("pStart").value;$("pEnd").min=$("pStart").value};
+    $("pSave").onclick=()=>{
+      const place=+$("pPlace").value,start=$("pStart").value,end=$("pEnd").value||start,memo=$("pMemo").value.trim();
+      if(!start){toast("출발일을 골라 주세요");$("pStart").focus();return}
+      if(end<start){toast("돌아오는 날이 출발일보다 빨라요");return}
+      if(ed){ Object.assign(ed,{place,start,end,memo}); save(); closeSheet(); toast("계획을 수정했어요"); if(!$("plan").classList.contains("hidden")) renderPlan(); else renderTrips(); }
+      else { const nid="p"+Date.now(); u.plans.push(norm({id:nid,place,start,end,memo,done:false})); save(); closeSheet(); toast("여행 계획에 추가했어요"); openDetail(nid); }
+    };
+    if(ed) $("pDel").onclick=()=>{if(confirm("이 여행 계획을 삭제할까요?")){u.plans=u.plans.filter(x=>x.id!==ed.id);save();closeSheet();show("trips");toast("삭제했어요")}};
+  });
+}
+
+function loginPrompt(where){
+  $(where).innerHTML=`<div class="empty">닉네임을 정하면 이 기기에 저장돼요.<br><button class="btn sm" style="margin-top:14px" data-login>닉네임 정하기</button></div>`;
+}
+function renderSaved(){
+  const u=me();
+  if(!u){loginPrompt("favList");$("histList").innerHTML="";return}
+  $("favList").innerHTML=u.favs.length?u.favs.map(id=>{const p=PLACES[id];return `<div class="card"><div class="top"><span class="nm">${esc(p.name)}</span><span class="meta">${REGIONS[p.region]}</span></div><div class="meta">${p.tags.join(" · ")} · ${esc(p.food.slice(0,2).join(", "))}</div><div class="btns"><button data-plan="${id}">여행 계획에 추가</button><button data-fav="${id}">♥ 찜 해제</button></div></div>`}).join(""):`<div class="empty">아직 찜한 곳이 없어요.<br>결과 화면에서 ♡를 눌러 보세요.</div>`;
+  $("histList").innerHTML=u.history.length?u.history.map((h,i)=>{const d=new Date(h.t);return `<div class="card"><div class="top"><span class="meta">${d.getMonth()+1}월 ${d.getDate()}일</span></div><div style="margin:4px 0 2px">${PRE[TAGS[h.k[0]]]} ${NOUN[TAGS[h.k[1]]]}</div><div class="meta">${h.ids.map((id,j)=>`${j+1}위 ${esc(PLACES[id].name)}`).join(" · ")}</div><div class="btns"><button data-hist="${i}">결과 다시 보기</button></div></div>`}).join(""):`<div class="empty">테스트를 하면 결과가 여기 쌓여요.</div>`;
+}
+function planCard(x){
+  const p=PLACES[x.place];
+  const range=x.end&&x.end!==x.start?`${fmt(x.start)} ~ ${fmt(x.end)}`:fmt(x.start);
+  return `<div class="card${x.done?" done":""}"><div class="top"><span class="nm">${esc(p.name)}</span>${x.done?`<span class="meta">다녀옴</span>`:`<span class="dday">${dday(x.start)}</span>`}</div>
+    <div class="meta">${range}</div>
+    ${x.done&&x.rating?`<div class="review"><span class="stars-sm">${"★".repeat(x.rating)}${"☆".repeat(5-x.rating)}</span>${x.review?` ${esc(x.review)}`:""}</div>`:""}
+    ${!x.done?`<div class="sumline">${summary(x)}</div>`:""}
+    <div class="btns"><button data-open="${x.id}">자세히 보기</button><button data-done="${x.id}">${x.done?"다시 계획 중으로":"다녀왔어요"}</button></div></div>`;
+}
+function renderTrips(){
+  const u=me();
+  if(!u){loginPrompt("planList");$("doneList").innerHTML="";return}
+  const up=u.plans.filter(x=>!x.done).sort((a,b)=>a.start.localeCompare(b.start));
+  const dn=u.plans.filter(x=>x.done).sort((a,b)=>b.start.localeCompare(a.start));
+  $("planList").innerHTML=up.length?up.map(planCard).join(""):`<div class="empty">아직 계획이 없어요.<br>찜한 여행지에 날짜를 붙여 보세요.</div>`;
+  $("doneList").innerHTML=dn.length?dn.map(planCard).join(""):`<div class="empty">다녀온 여행이 여기 모여요.</div>`;
+}
+
+// ===== 여행 상세: 할거리·준비물·예산·후기 =====
+const PACK=["신분증","충전기·보조배터리","세면도구","상비약","우산","편한 신발","여벌 옷"];
+let curPlan=null;
+function won(n){return n==null||n===""?"":Number(n).toLocaleString("ko-KR")+"원"}
+function summary(x){
+  norm(x); const a=[];
+  if(x.todos.length) a.push(`할거리 ${x.todos.filter(t=>t.ok).length}/${x.todos.length}`);
+  if(x.packs.length) a.push(`준비물 ${x.packs.filter(t=>t.ok).length}/${x.packs.length}`);
+  if(x.budget) a.push(`예산 ${won(x.budget)}`);
+  return a.length?a.join(" · "):"할거리와 준비물을 담아 보세요";
+}
+function openDetail(id){curPlan=id;show("plan")}
+function getPlan(){const u=me();return u&&u.plans.find(p=>p.id===curPlan)}
+function checklist(x,kind,title,sugs){
+  const list=x[kind], done=list.filter(t=>t.ok).length;
+  const have=new Set(list.map(t=>t.t));
+  const left=sugs.filter(t=>!have.has(t));
+  return `<h3 class="hd">${title}<span class="cnt">${list.length?`${done}/${list.length}`:""}</span></h3>
+    ${list.length?`<div class="prog"><i style="width:${done/list.length*100}%"></i></div>`:""}
+    ${list.map((t,i)=>`<label class="ck${t.ok?" ok":""}"><input type="checkbox" data-chk="${kind}:${i}"${t.ok?" checked":""}><span>${esc(t.t)}</span><button class="rm" data-rm="${kind}:${i}" aria-label="${esc(t.t)} 삭제">×</button></label>`).join("")}
+    ${left.length?`<div class="chips sug">${left.map(t=>`<button class="chip add" data-sug="${kind}" data-txt="${esc(t)}">+ ${esc(t)}</button>`).join("")}</div>`:""}
+    <div class="addrow"><input class="field" id="in-${kind}" maxlength="40" placeholder="직접 추가"><button class="btn sm" data-add="${kind}">추가</button></div>`;
+}
+function renderPlan(){
+  const x=getPlan(); if(!x){show("trips");return}
+  norm(x); const p=PLACES[x.place];
+  const range=x.end&&x.end!==x.start?`${fmt(x.start)} ~ ${fmt(x.end)}`:fmt(x.start);
+  $("planBody").innerHTML=`<button class="back" data-go="trips">← 내 여행</button>
+  <div class="ticket" style="margin-top:6px">
+    <div class="t-top"><div class="t-row">
+      <div><small>출발</small><span class="t-from">${origin}</span></div>
+      <span class="t-arrow"></span>
+      <div style="text-align:right"><small>도착 · ${REGIONS[p.region]}</small><span class="t-to">${esc(p.name)}</span></div>
+    </div></div>
+    <div class="perf"></div>
+    <div class="t-body">
+      <div class="tk-meta"><span>${range}</span>${x.done?`<span class="meta">다녀옴</span>`:`<span class="dday">${dday(x.start)}</span>`}</div>
+      ${x.memo?`<p class="memo" style="margin-top:8px">${esc(x.memo)}</p>`:""}
+      <div class="card" style="padding:0;margin:12px 0 0;background:none"><div class="btns" style="margin:0"><button data-edit="${x.id}">수정</button><button data-done="${x.id}">${x.done?"다시 계획 중으로":"다녀왔어요"}</button></div></div>
+    </div></div>
+  ${x.done?`<h3 class="hd">후기</h3>
+    <div class="stars" role="group" aria-label="별점">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=x.rating?"on":""}" aria-label="${n}점">★</button>`).join("")}</div>
+    <div class="addrow" style="margin-top:0"><input class="field" id="revIn" maxlength="60" placeholder="한 줄 후기 (최대 60자)" value="${esc(x.review)}"><button class="btn sm" data-saverev>저장</button></div>`:""}
+  ${checklist(x,"todos","할거리",p.acts)}
+  ${checklist(x,"packs","준비물",PACK)}
+  <h3 class="hd">예산</h3>
+  <div class="budget"><input class="field" id="budgetIn" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 150000" value="${x.budget??""}"><span>원</span></div>
+  <p class="sumline" id="budgetTxt">${x.budget?`약 ${won(x.budget)}`:"입력하면 자동으로 저장돼요"}</p>
+  ${!x.done?`<p class="notice" style="margin-top:24px">다녀온 뒤 "다녀왔어요"를 누르면 별점과 후기를 남길 수 있어요.</p>`:""}`;
+}
+function addItem(kind,text){
+  const x=getPlan(); text=(text||"").trim(); if(!x||!text) return;
+  if(x[kind].some(t=>t.t===text)){toast("이미 있어요");return}
+  x[kind].push({t:text,ok:false}); save(); renderPlan();
+  const inp=$("in-"+kind); if(inp) inp.focus({preventScroll:true});
+}
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.chk){const [k,i]=t.dataset.chk.split(":");const x=getPlan();x[k][+i].ok=t.checked;save();renderPlan()}
+  else if(t.id==="budgetIn"){const x=getPlan();const v=t.value===""?null:Math.max(0,Math.round(+t.value));x.budget=v;save();$("budgetTxt").textContent=v?`약 ${won(v)}`:"입력하면 자동으로 저장돼요"}
+  else if(t.id==="revIn"){const x=getPlan();x.review=t.value.trim();save()}
+});
+document.addEventListener("keydown",e=>{
+  const t=e.target; if(e.key!=="Enter"||!t.id) return;
+  if(t.id.startsWith("in-")){e.preventDefault();addItem(t.id.slice(3),t.value)}
+  else if(t.id==="revIn"){e.preventDefault();t.blur();toast("후기를 저장했어요")}
+});
+
+// 버튼 클릭 한곳에서 처리
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  const d=b.dataset;
+  if(d.fav!==undefined){e.preventDefault();toggleFav(+d.fav)}
+  else if(d.plan!==undefined){e.preventDefault();openPlan(+d.plan)}
+  else if(d.edit){openPlan(null,d.edit)}
+  else if(d.done){const x=me().plans.find(p=>p.id===d.done);x.done=!x.done;save();
+    if(x.done){toast("어땠나요? 후기를 남겨 보세요");if(curPlan===x.id&&!$("plan").classList.contains("hidden"))renderPlan();else openDetail(x.id)}
+    else{toast("다시 계획 중이에요");if(!$("plan").classList.contains("hidden"))renderPlan();else renderTrips()}}
+  else if(d.open){openDetail(d.open)}
+  else if(d.go){show(d.go)}
+  else if(d.rm){e.preventDefault();const [k,i]=d.rm.split(":");const x=getPlan();x[k].splice(+i,1);save();renderPlan()}
+  else if(d.sug){addItem(d.sug,d.txt)}
+  else if(d.add){addItem(d.add,$("in-"+d.add).value)}
+  else if(d.star){const x=getPlan();x.rating=+d.star;const r=$("revIn");if(r)x.review=r.value.trim();save();renderPlan()}
+  else if(d.saverev!==undefined){const x=getPlan();x.review=$("revIn").value.trim();save();toast("후기를 저장했어요")}
+  else if(d.hist!==undefined){const h=me().history[+d.hist];if(h.o)setOrigin(h.o);renderResult(h.ids,h.pct,h.k,null,h.d||2);setHash(h.ids,h.pct,h.k,h.d||2)}
+  else if(d.login!==undefined){openLogin(()=>show($("saved").classList.contains("hidden")?"trips":"saved"))}
+  else if(d.tab){ if(d.tab==="test") show(testView==="result"&&!curResult?"intro":testView); else show(d.tab) }
+});
+
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+
+$("startBtn").onclick=()=>{
+  if(!me()){ if(!login($("nick").value)){toast("닉네임을 입력해 주세요");$("nick").focus();return} }
+  idx=0;answers=[];show("quiz");renderQ();
+};
+$("origin").innerHTML=CITIES.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join("");
+if(db.origin) origin=db.origin; $("origin").value=origin;
+$("origin").onchange=e=>setOrigin(e.target.value);
+$("nick").onkeydown=e=>{if(e.key==="Enter")$("startBtn").click()};
+$("switchBtn").onclick=()=>openLogin(()=>{});
+$("newPlan").onclick=()=>openPlan(null);
+refreshHello();
+$("backBtn").onclick=()=>{if(idx>0){idx--;renderQ()}};
+$("retryBtn").onclick=()=>{try{history.replaceState(null,"",location.pathname+location.search)}catch(e){};idx=0;answers=[];show("intro");lastView="intro"};
+$("introAll").onclick=()=>openAll("intro");
+$("resAll").onclick=()=>openAll("result");
+$("allBack").onclick=()=>show(lastView);
+$("shareBtn").onclick=async()=>{
+  const city=PLACES[+location.hash.match(/r=(\d+)/)?.[1]||0]?.name||"";
+  const text=`나의 여행 유형은 "${$("rType").textContent}", 추천 여행지 1위는 ${city}! 너는 어디가 나올까?`;
+  const url=location.href;
+  try{
+    if(navigator.share){await navigator.share({title:"국내 여행지 테스트",text,url});return}
+    await navigator.clipboard.writeText(text+" "+url);toast("링크를 복사했어요");
+  }catch(e){ if(e&&e.name!=="AbortError")toast("공유하지 못했어요. 주소창 링크를 복사해 주세요") }
+};
+
+// 공유 링크로 들어오면 결과 바로 보여주기
+(function(){
+  const m=location.hash.match(/r=([\d,]+)&p=([\d,]+)&k=(\d+),(\d+)(?:&d=(\d))?(?:&o=(\d+))?/);
+  if(!m) return;
+  const ids=m[1].split(",").map(Number), pct=m[2].split(",").map(Number);
+  if(ids.length===3&&ids.every(i=>PLACES[i])&&pct.length===3) { if(m[6]&&CITIES[+m[6]]) setOrigin(CITIES[+m[6]][0]); renderResult(ids,pct,[+m[3]%8,+m[4]%8],null,+(m[5]||2)); }
+})();
+</script>
+</body>
+</html>
