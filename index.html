@@ -182,6 +182,18 @@ label.lb{display:block;font-size:.88rem;color:var(--sub);margin:14px 0 6px}
 .kakao{display:none;width:100%;align-items:center;justify-content:center;gap:8px;padding:15px;border:none;border-radius:12px;background:#FEE500;color:rgba(0,0,0,.85);font-size:1.05rem}
 .kakao svg{width:20px;height:20px}
 .sb-ready .kakao{display:flex}
+.kshare{margin-bottom:10px}
+.rv:empty{display:none}
+.rv-sum{font-size:1rem;margin-bottom:8px}
+.rv-sum b{font-weight:400;font-size:1.15rem}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rv-list li{background:var(--bg);border-radius:12px;padding:10px 12px}
+.rv-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.rv-list p{margin:4px 0 0;font-size:.93rem;word-break:break-word}
+.rv-empty{color:var(--sub);font-size:.92rem;margin:0}
+#plan .rv-list li{background:var(--paper)}
+#plan .rv h3{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:1.15rem;color:var(--ink);margin:28px 0 10px}
+.kk-ready .kshare{display:flex}
 .or{display:none;align-items:center;gap:10px;color:var(--sub);font-size:.85rem;margin:16px 0 4px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .sb-ready .or{display:flex}
@@ -237,7 +249,8 @@ label.lb{display:block;font-size:.88rem;color:var(--sub);margin:14px 0 6px}
     <p class="sub-h">이런 곳도 잘 맞아요</p>
     <div id="r23"></div>
     <div style="margin-top:26px">
-      <button class="btn" id="shareBtn">결과 공유하기</button>
+      <button class="kakao kshare" id="kShareBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.85 5.2 4.64 6.58l-.95 3.48c-.08.3.26.54.52.36l4.12-2.73c.55.06 1.1.1 1.67.1 5.52 0 10-3.48 10-7.79S17.52 3 12 3z"/></svg>카카오톡으로 공유하기</button>
+      <button class="btn" id="shareBtn">링크로 공유하기</button>
       <button class="btn ghost" id="retryBtn">다시 해보기</button>
       <button class="link" id="resAll">100곳 전체 둘러보기</button>
     </div>
@@ -661,6 +674,7 @@ function show(id){
   if(id==="trips") renderTrips();
   if(id==="plan") renderPlan();
   window.scrollTo(0,0);
+  fillReviews();
 }
 
 function renderQ(){
@@ -742,6 +756,7 @@ function detail(p){
   const metro=METRO.includes(origin);
   return `<div class="info"><div><span>추천 계절</span><b>${esc(p.season||"")}</b></div><div><span>거리</span><b>${kmText(p)}</b></div>${metro?`<div><span>가는 방법</span><b>${esc(p.go||"")}</b></div>`:""}</div>
   <div class="sec"><h3>할거리</h3><ul class="spots">${p.spots.map(x=>`<li><div class="sp"><b>${esc(x.n)}</b><span class="kd">${x.k}</span><small>${esc(x.d)}</small></div>${goLink(p,x.n)}</li>`).join("")}</ul></div>
+  <div class="sec rv" data-rv="${PLACES.indexOf(p)}"></div>
   ${eatsBlock(p)}`;
 }
 
@@ -930,7 +945,7 @@ function openPlan(placeId,planId){
       if(ed){ Object.assign(ed,{place,start,end,memo}); save(); closeSheet(); toast("계획을 수정했어요"); if(!$("plan").classList.contains("hidden")) renderPlan(); else renderTrips(); }
       else { const nid="p"+Date.now(); u.plans.push(norm({id:nid,place,start,end,memo,done:false})); save(); closeSheet(); toast("여행 계획에 추가했어요"); openDetail(nid); }
     };
-    if(ed) $("pDel").onclick=()=>{if(confirm("이 여행 계획을 삭제할까요?")){u.plans=u.plans.filter(x=>x.id!==ed.id);save();closeSheet();show("trips");toast("삭제했어요")}};
+    if(ed) $("pDel").onclick=()=>{if(confirm("이 여행 계획을 삭제할까요?")){dropReview(ed.id);u.plans=u.plans.filter(x=>x.id!==ed.id);save();closeSheet();show("trips");toast("삭제했어요")}};
   });
 }
 
@@ -1004,7 +1019,9 @@ function renderPlan(){
   ${x.done&&!isKakao()?`<h3 class="hd">후기</h3><div class="gate">후기는 카카오로 로그인한 사용자만 남길 수 있어요.<button class="kakao" data-kakao><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.48 3 2 6.48 2 10.78c0 2.77 1.85 5.2 4.64 6.58l-.95 3.48c-.08.3.26.54.52.36l4.12-2.73c.55.06 1.1.1 1.67.1 5.52 0 10-3.48 10-7.79S17.52 3 12 3z"/></svg>카카오로 로그인</button></div>`:""}
   ${x.done&&isKakao()?`<h3 class="hd">후기</h3>
     <div class="stars" role="group" aria-label="별점">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=x.rating?"on":""}" aria-label="${n}점">★</button>`).join("")}</div>
-    <div class="addrow" style="margin-top:0"><input class="field" id="revIn" maxlength="60" placeholder="한 줄 후기 (최대 60자)" value="${esc(x.review)}"><button class="btn sm" data-saverev>저장</button></div>`:""}
+    <div class="addrow" style="margin-top:0"><input class="field" id="revIn" maxlength="60" placeholder="한 줄 후기 (최대 60자)" value="${esc(x.review)}"><button class="btn sm" data-saverev>저장</button></div>
+    <p class="info-note">별점을 누르면 모두의 후기에 공개돼요. 이름은 가운데 글자를 가려서 보여줘요.</p>`:""}
+  <div class="sec rv" data-rv="${x.place}"></div>
   ${checklist(x,"todos","할거리",p.acts)}
   ${checklist(x,"packs","준비물",PACK)}
   <h3 class="hd">예산</h3>
@@ -1022,12 +1039,12 @@ document.addEventListener("change",e=>{
   const t=e.target;
   if(t.dataset.chk){const [k,i]=t.dataset.chk.split(":");const x=getPlan();x[k][+i].ok=t.checked;save();renderPlan()}
   else if(t.id==="budgetIn"){const x=getPlan();const v=t.value===""?null:Math.max(0,Math.round(+t.value));x.budget=v;save();$("budgetTxt").textContent=v?`약 ${won(v)}`:"입력하면 자동으로 저장돼요"}
-  else if(t.id==="revIn"){const x=getPlan();x.review=t.value.trim();save()}
+  else if(t.id==="revIn"){const x=getPlan();x.review=t.value.trim();save();if(x.rating)pushReview(x)}
 });
 document.addEventListener("keydown",e=>{
   const t=e.target; if(e.key!=="Enter"||!t.id) return;
   if(t.id.startsWith("in-")){e.preventDefault();addItem(t.id.slice(3),t.value)}
-  else if(t.id==="revIn"){e.preventDefault();t.blur();toast("후기를 저장했어요")}
+  else if(t.id==="revIn"){e.preventDefault();t.blur()}
 });
 
 // 버튼 클릭 한곳에서 처리
@@ -1039,14 +1056,14 @@ document.addEventListener("click",e=>{
   else if(d.edit){openPlan(null,d.edit)}
   else if(d.done){const x=me().plans.find(p=>p.id===d.done);x.done=!x.done;save();
     if(x.done){toast("어땠나요? 후기를 남겨 보세요");if(curPlan===x.id&&!$("plan").classList.contains("hidden"))renderPlan();else openDetail(x.id)}
-    else{toast("다시 계획 중이에요");if(!$("plan").classList.contains("hidden"))renderPlan();else renderTrips()}}
+    else{dropReview(x.id);toast("다시 계획 중이에요");if(!$("plan").classList.contains("hidden"))renderPlan();else renderTrips()}}
   else if(d.open){openDetail(d.open)}
   else if(d.go){show(d.go)}
   else if(d.rm){e.preventDefault();const [k,i]=d.rm.split(":");const x=getPlan();x[k].splice(+i,1);save();renderPlan()}
   else if(d.sug){addItem(d.sug,d.txt)}
   else if(d.add){addItem(d.add,$("in-"+d.add).value)}
-  else if(d.star){const x=getPlan();x.rating=+d.star;const r=$("revIn");if(r)x.review=r.value.trim();save();renderPlan()}
-  else if(d.saverev!==undefined){const x=getPlan();x.review=$("revIn").value.trim();save();toast("후기를 저장했어요")}
+  else if(d.star){const x=getPlan();x.rating=+d.star;const r=$("revIn");if(r)x.review=r.value.trim();save();renderPlan();pushReview(x)}
+  else if(d.saverev!==undefined){const x=getPlan();x.review=$("revIn").value.trim();save();if(!x.rating){toast("별점을 먼저 눌러 주세요");return}pushReview(x,true)}
   else if(d.hist!==undefined){const h=me().history[+d.hist];if(h.o)setOrigin(h.o);renderResult(h.ids,h.pct,h.k,null,h.d||2);setHash(h.ids,h.pct,h.k,h.d||2)}
   else if(d.kakao!==undefined){kakaoLogin()}
   else if(d.login!==undefined){openLogin(()=>show($("saved").classList.contains("hidden")?"trips":"saved"))}
@@ -1090,6 +1107,11 @@ function loadHash(){
   if(!m) return;
   const ids=m[1].split(",").map(Number), pct=m[2].split(",").map(Number);
   if(ids.length===3&&ids.every(i=>PLACES[i])&&pct.length===3) { if(m[6]&&CITIES[+m[6]]) setOrigin(CITIES[+m[6]][0]); renderResult(ids,pct,[+m[3]%8,+m[4]%8],null,+(m[5]||2)); }
+}
+if(/(^|[#&?])error=/.test(location.hash)){
+  const desc=decodeURIComponent((location.hash.match(/error_description=([^&]*)/)||[])[1]||"").replace(/\+/g," ");
+  try{history.replaceState(null,"",location.pathname)}catch(e){}
+  setTimeout(()=>toast(/scope/i.test(desc)?"카카오 동의항목 설정을 확인해 주세요":"카카오 로그인을 완료하지 못했어요"),300);
 }
 loadHash();
 
@@ -1136,6 +1158,77 @@ async function onKakao(user){
   ["saved","trips","plan"].forEach(v=>{if(!$(v).classList.contains("hidden"))show(v)});
   if(ss.pending) toast(moved?`${name}님, 닉네임 기록을 옮겨왔어요`:`${name}님, 반가워요`);
 }
+// ===== 모두의 후기 (서버 공개) =====
+var REVIEWS=null;
+function maskName(n){n=String(n||"여행자");const a=[...n];if(a.length<=1)return "*";if(a.length===2)return a[0]+"*";return a[0]+"*".repeat(a.length-2)+a[a.length-1]}
+function ago(t){const m=Math.floor((Date.now()-new Date(t))/6e4);if(m<1)return "방금";if(m<60)return m+"분 전";const h=Math.floor(m/60);if(h<24)return h+"시간 전";const d=Math.floor(h/24);return d<30?d+"일 전":new Date(t).toLocaleDateString("ko-KR")}
+async function loadReviews(){
+  if(!SB) return;
+  try{
+    const {data,error}=await SB.from("reviews").select("place,rating,body,nickname,created_at").order("created_at",{ascending:false}).limit(1000);
+    if(error){console.warn("후기 불러오기 실패:",error.message);return}
+    REVIEWS=data||[]; fillReviews();
+  }catch(e){}
+}
+function fillReviews(){
+  document.querySelectorAll("[data-rv]").forEach(el=>{
+    if(!REVIEWS){el.innerHTML="";return}
+    const id=+el.dataset.rv, list=REVIEWS.filter(r=>r.place===id);
+    if(!list.length){el.innerHTML=`<h3>모두의 후기</h3><p class="rv-empty">아직 후기가 없어요. 다녀와서 첫 후기를 남겨 주세요.</p>`;return}
+    const avg=list.reduce((a,r)=>a+r.rating,0)/list.length;
+    el.innerHTML=`<h3>모두의 후기</h3><div class="rv-sum"><span class="stars-sm">★</span> <b>${avg.toFixed(1)}</b> <span class="meta">· 후기 ${list.length}개</span></div>
+      <ul class="rv-list">${list.slice(0,3).map(r=>`<li><div class="rv-top"><span class="stars-sm">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span><span class="meta">${esc(r.nickname||"여행자")} · ${ago(r.created_at)}</span></div>${r.body?`<p>${esc(r.body)}</p>`:""}</li>`).join("")}</ul>`;
+  });
+}
+async function pushReview(x,announce){
+  const u=me(); if(!SB||!u||!u.kakao||!x||!x.done||!x.rating) return;
+  try{
+    const {error}=await SB.from("reviews").upsert({user_id:u.uid,plan_id:x.id,place:x.place,rating:x.rating,body:(x.review||"").slice(0,60),nickname:maskName(u.name)},{onConflict:"user_id,plan_id"});
+    if(error){console.warn(error.message);if(announce)toast("후기를 서버에 올리지 못했어요");return}
+    if(announce)toast("모두의 후기에 올렸어요");
+    loadReviews();
+  }catch(e){}
+}
+async function dropReview(planId){
+  const u=me(); if(!SB||!u||!u.kakao) return;
+  try{await SB.from("reviews").delete().eq("user_id",u.uid).eq("plan_id",planId);loadReviews()}catch(e){}
+}
+
+{const _rp=renderPlan;renderPlan=function(){_rp();fillReviews()}}
+
+// ===== 카카오톡 공유 =====
+const KAKAO_JS_KEY="43df29f61fb898356fa380b46fa4ef5e";
+(function loadKakaoSdk(){
+  const sc=document.createElement("script");
+  sc.src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js";
+  sc.async=true;
+  sc.onload=()=>{try{ if(!Kakao.isInitialized()) Kakao.init(KAKAO_JS_KEY); document.body.classList.add("kk-ready"); }catch(e){console.warn(e)}};
+  document.head.appendChild(sc);
+})();
+$("kShareBtn").onclick=()=>{
+  if(!window.Kakao||!Kakao.isInitialized()){toast("카카오톡 공유를 불러오지 못했어요");return}
+  const base=location.origin+location.pathname;
+  const url=base+location.hash;
+  const m=location.hash.match(/r=([\d,]+)/);
+  const ids=m?m[1].split(",").map(Number):[];
+  const names=ids.map(i=>PLACES[i]&&PLACES[i].name).filter(Boolean);
+  try{
+    Kakao.Share.sendDefault({
+      objectType:"feed",
+      content:{
+        title:`나의 여행 유형은 "${$("rType").textContent}"`,
+        description:names.length?`1위 ${names[0]} · 2위 ${names[1]||""} · 3위 ${names[2]||""}\n너는 어디가 나올까?`:"질문 12개로 찾는 나만의 국내 여행지",
+        imageUrl:new URL("share.png",location.href).href,
+        link:{mobileWebUrl:url,webUrl:url}
+      },
+      buttons:[
+        {title:"결과 보기",link:{mobileWebUrl:url,webUrl:url}},
+        {title:"나도 해보기",link:{mobileWebUrl:base,webUrl:base}}
+      ]
+    });
+  }catch(e){toast("카카오톡 공유를 열지 못했어요")}
+};
+
 (function loadSupabase(){
   const sc=document.createElement("script");
   sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js";
@@ -1144,6 +1237,7 @@ async function onKakao(user){
     try{
       SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",detectSessionInUrl:true,persistSession:true}});
       document.body.classList.add("sb-ready");
+      loadReviews();
       SB.auth.onAuthStateChange((ev,session)=>{
         if(session&&session.user) setTimeout(()=>onKakao(session.user),0);
         else if(ev==="SIGNED_OUT"&&isKakao()){db.cur=null;save();refreshHello()}
